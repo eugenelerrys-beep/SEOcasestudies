@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit Case Study – y1sport.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0e1419;
+    --card: #131920;
+    --border: #1e2a35;
+    --accent: #00e5ff;
+    --accent2: #ff3d6e;
+    --accent3: #7fff6e;
+    --accent4: #ffb830;
+    --text: #e8edf2;
+    --muted: #6b7f91;
+    --glow: 0 0 30px rgba(0,229,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ANIMATED BACKGROUND GRID */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* PARTICLE DOTS */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-100px) scale(1); opacity: 0; }
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(0,229,255,0.5);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    letter-spacing: 2px;
+    border-radius: 2px;
+    background: rgba(0,229,255,0.05);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title span {
+    display: block;
+    -webkit-text-stroke: 1.5px var(--accent);
+    color: transparent;
+    text-shadow: none;
+  }
+
+  .hero-title em {
+    display: block;
+    font-style: normal;
+    color: var(--text);
+  }
+
+  .hero-domain {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    color: var(--accent4);
+    letter-spacing: 4px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-desc {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  /* OVERALL SCORES */
+  .score-strip {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .score-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .score-pill:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+  }
+
+  .score-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .score-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.8s ease both, bounce 2s 2s ease-in-out infinite;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(var(--accent), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* GLOW BLOB */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .blob-1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,229,255,0.12), transparent 70%);
+    top: 10%; left: 20%;
+  }
+  .blob-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,61,110,0.1), transparent 70%);
+    bottom: 20%; right: 15%;
+    animation-delay: -3s;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION */
+  .section {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+
+  /* SCORE DASHBOARD */
+  .score-dashboard {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+
+  .score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  .score-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--glow);
+  }
+
+  .score-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    transition: all 0.4s;
+  }
+  .score-card:hover::after {
+    box-shadow: 0 0 20px currentColor;
+  }
+
+  .score-card-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .score-ring {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 16px;
+  }
+
+  .score-ring svg {
+    transform: rotate(-90deg);
+    width: 90px; height: 90px;
+  }
+
+  .score-ring-bg {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 6;
+  }
+
+  .score-ring-fill {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 220;
+    transition: stroke-dashoffset 2s ease;
+  }
+
+  .score-ring-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .score-ring-denom {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .score-card-status {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* AUDIT TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeUp 0.4s ease; }
+
+  /* AUDIT CARDS GRID */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  .audit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .audit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    transition: all 0.3s;
+  }
+  .audit-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,229,255,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .audit-card:hover::before {
+    width: 4px;
+    box-shadow: 0 0 16px currentColor;
+  }
+
+  .audit-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .audit-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    opacity: 0.1;
+    position: absolute;
+    top: 16px; right: 20px;
+  }
+
+  .audit-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+ .severity {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .sev-critical { background: rgba(255,61,110,0.15); color: var(--accent2); border: 1px solid rgba(255,61,110,0.3); }
+  .sev-high { background: rgba(255,184,48,0.12); color: var(--accent4); border: 1px solid rgba(255,184,48,0.3); }
+  .sev-medium { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
+  .sev-low { background: rgba(127,255,110,0.1); color: var(--accent3); border: 1px solid rgba(127,255,110,0.2); }
+
+  .audit-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .audit-findings {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .audit-card.open .audit-findings { display: block; }
+
+  .findings-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .finding-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  .finding-item::before {
+    content: '›';
+    color: var(--accent2);
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: -1px;
+  }
+
+  .solutions-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 14px;
+  }
+
+  .solution-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  .solution-item::before {
+    content: '✓';
+    color: var(--accent3);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* TOGGLE ARROW */
+  .toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.3s;
+    width: 100%;
+    justify-content: center;
+  }
+  .toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .toggle-arrow {
+    transition: transform 0.3s;
+    font-size: 12px;
+  }
+  .audit-card.open .toggle-arrow { transform: rotate(180deg); }
+
+  /* PRIORITY TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--accent4), var(--accent2));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -34px;
+    top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .timeline-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .timeline-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .timeline-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .timeline-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .task-tag {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  /* VERDICT */
+  .verdict-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .verdict-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 30px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: var(--accent);
+    opacity: 0.05;
+    line-height: 1;
+  }
+
+  .verdict-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .verdict-text strong { color: var(--text); }
+
+  .verdict-highlight {
+    display: inline-flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .vh-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .vh-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(0,229,255,0.4);
+  }
+  .vh-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+    font-size: 20px;
+    color: var(--accent);
+  }
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ANCHOR LABEL */
+  .anchor-section {
+    padding-top: 80px;
+    margin-top: -80px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .score-dashboard { grid-template-columns: repeat(3, 1fr); }
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .section { padding: 60px 20px; }
+  }
+  @media (max-width: 600px) {
+    .score-dashboard { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 100px 20px 60px; }
+    .verdict-box { padding: 32px 20px; }
+  }
+
+  /* ANIMATED COUNTER */
+  .count-up { display: inline-block; }
+
+  /* PROGRESS BARS */
+  .prog-bar-wrap {
+    margin-bottom: 16px;
+  }
+  .prog-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .prog-label span:first-child { color: var(--text); font-weight: 500; }
+  .prog-label span:last-child { font-family: 'Space Mono', monospace; font-size: 12px; }
+  .prog-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 6px;
+    width: 0%;
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* LIVE BADGE */
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(255,61,110,0.15);
+    border: 1px solid rgba(255,61,110,0.4);
+    color: var(--accent2);
+    margin-bottom: 20px;
+  }
+  .live-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  /* SCROLLED REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SEO AUDIT</div>
+  <ul class="nav-links">
+    <li><a href="#scores">Scores</a></li>
+    <li><a href="#onpage">On-Page</a></li>
+    <li><a href="#technical">Technical</a></li>
+    <li><a href="#offpage">Off-Page</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <div class="nav-badge">CASE STUDY</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-eyebrow">▶ SEO Case Study — Full Site Audit</div>
+  <h1 class="hero-title">
+    <em>DEEP DIVE</em>
+    <span>AUDIT</span>
+  </h1>
+ <div class="hero-domain">y1sport.com</div>
+  <p class="hero-desc">A comprehensive SEO audit uncovering critical gaps in keyword architecture, content depth, authority signals, and technical infrastructure — with a full roadmap to aggressive organic growth.</p>
+
+  <div class="score-strip">
+    <div class="score-pill" onclick="document.getElementById('scores').scrollIntoView({behavior:'smooth'})">
+      <div class="score-dot" style="background:#00e5ff"></div>
+      <span>Technical</span>
+      <span class="score-num" style="color:#00e5ff">6/10</span>
+    </div>
+    <div class="score-pill" onclick="document.getElementById('scores').scrollIntoView({behavior:'smooth'})">
+      <div class="score-dot" style="background:#7fff6e"></div>
+      <span>On-Page</span>
+      <span class="score-num" style="color:#7fff6e">5/10</span>
+    </div>
+    <div class="score-pill" onclick="document.getElementById('scores').scrollIntoView({behavior:'smooth'})">
+      <div class="score-dot" style="background:#ff3d6e"></div>
+      <span>Content</span>
+      <span class="score-num" style="color:#ff3d6e">4/10</span>
+    </div>
+    <div class="score-pill" onclick="document.getElementById('scores').scrollIntoView({behavior:'smooth'})">
+      <div class="score-dot" style="background:#ffb830"></div>
+      <span>Authority</span>
+      <span class="score-num" style="color:#ffb830">3/10</span>
+    </div>
+    <div class="score-pill" onclick="document.getElementById('scores').scrollIntoView({behavior:'smooth'})">
+      <div class="score-dot" style="background:#a78bfa"></div>
+      <span>Conversion</span>
+      <span class="score-num" style="color:#a78bfa">5/10</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCORES DASHBOARD -->
+<section class="section anchor-section" id="scores">
+  <div class="live-badge"><div class="live-dot"></div>Audit Active — 18 Issues Found</div>
+  <div class="section-label">Overall Performance</div>
+  <h2 class="section-title reveal">SEO SCORE<br>BREAKDOWN</h2>
+
+  <div class="score-dashboard reveal">
+
+    <div class="score-card" style="--c: #00e5ff; color: #00e5ff;">
+      <div class="score-card-label">Technical SEO</div>
+      <div class="score-ring">
+        <svg viewBox="0 0 90 90">
+          <circle class="score-ring-bg" cx="45" cy="45" r="35"/>
+          <circle class="score-ring-fill" cx="45" cy="45" r="35" stroke="#00e5ff" stroke-dashoffset="88" id="ring-tech"/>
+        </svg>
+        <div class="score-ring-num" style="color:#00e5ff">6<span class="score-ring-denom">/10</span></div>
+      </div>
+      <div class="score-card-status" style="color:#00e5ff">Moderate</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:#00e5ff;opacity:0.4;border-radius:0 0 12px 12px"></div>
+    </div>
+
+    <div class="score-card" style="color: #7fff6e;">
+      <div class="score-card-label">On-Page SEO</div>
+      <div class="score-ring">
+        <svg viewBox="0 0 90 90">
+          <circle class="score-ring-bg" cx="45" cy="45" r="35"/>
+          <circle class="score-ring-fill" cx="45" cy="45" r="35" stroke="#7fff6e" stroke-dashoffset="110"/>
+        </svg>
+        <div class="score-ring-num" style="color:#7fff6e">5<span class="score-ring-denom">/10</span></div>
+      </div>
+      <div class="score-card-status" style="color:#7fff6e">Needs Work</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:#7fff6e;opacity:0.4;border-radius:0 0 12px 12px"></div>
+    </div>
+
+    <div class="score-card" style="color: #ff3d6e;">
+      <div class="score-card-label">Content Depth</div>
+      <div class="score-ring">
+        <svg viewBox="0 0 90 90">
+          <circle class="score-ring-bg" cx="45" cy="45" r="35"/>
+          <circle class="score-ring-fill" cx="45" cy="45" r="35" stroke="#ff3d6e" stroke-dashoffset="154" id="ring-content"/>
+        </svg>
+        <div class="score-ring-num" style="color:#ff3d6e">4<span class="score-ring-denom">/10</span></div>
+      </div>
+      <div class="score-card-status" style="color:#ff3d6e">Critical</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:#ff3d6e;opacity:0.4;border-radius:0 0 12px 12px"></div>
+    </div>
+
+    <div class="score-card" style="color: #ffb830;">
+      <div class="score-card-label">Authority</div>
+      <div class="score-ring">
+        <svg viewBox="0 0 90 90">
+          <circle class="score-ring-bg" cx="45" cy="45" r="35"/>
+          <circle class="score-ring-fill" cx="45" cy="45" r="35" stroke="#ffb830" stroke-dashoffset="176" id="ring-auth"/>
+        </svg>
+        <div class="score-ring-num" style="color:#ffb830">3<span class="score-ring-denom">/10</span></div>
+      </div>
+      <div class="score-card-status" style="color:#ffb830">Critical</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffb830;opacity:0.4;border-radius:0 0 12px 12px"></div>
+    </div>
+
+    <div class="score-card" style="color: #a78bfa;">
+      <div class="score-card-label">Conversion</div>
+      <div class="score-ring">
+        <svg viewBox="0 0 90 90">
+          <circle class="score-ring-bg" cx="45" cy="45" r="35"/>
+          <circle class="score-ring-fill" cx="45" cy="45" r="35" stroke="#a78bfa" stroke-dashoffset="132" id="ring-conv"/>
+        </svg>
+        <div class="score-ring-num" style="color:#a78bfa">5<span class="score-ring-denom">/10</span></div>
+      </div>
+      <div class="score-card-status" style="color:#a78bfa">Needs Work</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:#a78bfa;opacity:0.4;border-radius:0 0 12px 12px"></div>
+    </div>
+
+  </div>
+
+  <!-- PROGRESS BARS -->
+  <div class="reveal" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px;max-width:600px;">
+    <div class="section-label" style="margin-bottom:20px;">Issue Priority Breakdown</div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Meta Tags & Header Structure</span><span style="color:#ff3d6e">Critical</span></div>
+      <div class="prog-track"><div class="prog-fill" data-width="85" style="background:#ff3d6e"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Content Depth & E-E-A-T</span><span style="color:#ff3d6e">Critical</span></div>
+      <div class="prog-track"><div class="prog-fill" data-width="78" style="background:#ff3d6e"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Backlink Profile</span><span style="color:#ffb830">High</span></div>
+      <div class="prog-track"><div class="prog-fill" data-width="70" style="background:#ffb830"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Core Web Vitals</span><span style="color:#ffb830">High</span></div>
+      <div class="prog-track"><div class="prog-fill" data-width="62" style="background:#ffb830"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Schema Markup</span><span style="color:#00e5ff">Medium</span></div>
+      <div class="prog-track"><div class="prog-fill" data-width="50" style="background:#00e5ff"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Internal Linking</span><span style="color:#00e5ff">Medium</span></div>
+      <div class="prog-track"><div class="prog-fill" data-width="45" style="background:#00e5ff"></div></div>
+    </div>
+    <div class="prog-bar-wrap">
+      <div class="prog-label"><span>Social Signals</span><span style="color:#7fff6e">Low</span></div>
+      <div class="prog-track"><div class="prog-fill" data-width="30" style="background:#7fff6e"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AUDIT FINDINGS -->
+<section class="section anchor-section" id="onpage">
+  <div class="section-label">Detailed Findings</div>
+  <h2 class="section-title reveal">ALL 18 AUDIT<br>ISSUES</h2>
+
+  <!-- TABS -->
+  <div class="tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('onpage-tab', this)">🔍 On-Page</button>
+    <button class="tab-btn" onclick="switchTab('technical-tab', this)">⚙️ Technical</button>
+    <button class="tab-btn" onclick="switchTab('content-tab', this)">📝 Content</button>
+    <button class="tab-btn" onclick="switchTab('offpage-tab', this)">🔗 Off-Page</button>
+    <button class="tab-btn" onclick="switchTab('conversion-tab', this)">💰 Conversion</button>
+    <button class="tab-btn" onclick="switchTab('schema-tab', this)">🏷 Schema</button>
+  </div>
+
+  <!-- ON-PAGE TAB -->
+  <div class="tab-content active" id="onpage-tab">
+    <div class="audit-grid">
+
+      <div class="audit-card" style="--accent: #ff3d6e;" onclick="toggleCard(this)">
+        <div class="audit-num">01</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,61,110,0.15);color:#ff3d6e">🏷</div>
+          <span class="severity sev-critical">Critical</span>
+        </div>
+        <div class="audit-title">Meta Titles & Meta Descriptions</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Titles lack keyword depth. Meta descriptions missing or too short. No conversion-optimized SERP copy.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Titles lack keyword depth for primary + secondary intent</div>
+          <div class="finding-item">Some pages use branded-only or short titles</div>
+          <div class="finding-item">Meta descriptions missing or not conversion-optimized</div>
+          <div class="finding-item">No benefit-driven emotional copy in SERP snippets</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Use structure: Primary Keyword | Secondary Keyword | Brand</div>
+          <div class="solution-item">Keep titles 55–60 characters exactly</div>
+          <div class="solution-item">Write meta descriptions 140–155 chars with keyword + CTA</div>
+          <div class="solution-item">Ensure every page has unique meta tags — no duplication</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">02</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,184,48,0.12);color:#ffb830">H1</div>
+          <span class="severity sev-high">High</span>
+        </div>
+        <div class="audit-title">Header Tag Structure (H1–H6)</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Possible multiple H1 usage, weak targeting, and missing keyword variations in H2/H3.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Possible multiple H1 usage or weak H1 keyword targeting</div>
+          <div class="finding-item">Headers not structured in semantic keyword clusters</div>
+          <div class="finding-item">Missing keyword variations in H2 and H3 subheadings</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">One H1 per page — must include primary keyword</div>
+          <div class="solution-item">Use H2 for supporting keyword clusters</div>
+          <div class="solution-item">Use H3 for semantic expansion and long-tail topics</div>
+          <div class="solution-item">Build topical authority structure across product/category pages</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">03</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,61,110,0.15);color:#ff3d6e">🎯</div>
+          <span class="severity sev-critical">Critical</span>
+        </div>
+        <div class="audit-title">Keyword Targeting & Cannibalization</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Pages competing on overlapping keywords. No content silo structure. Product and informational keywords conflicting.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Pages targeting overlapping sports/product keywords</div>
+          <div class="finding-item">No clear content silo structure exists</div>
+          <div class="finding-item">Product and informational keywords competing against each other</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Conduct keyword gap + cannibalization analysis immediately</div>
+          <div class="solution-item">Merge competing pages into authoritative pillar pages</div>
+          <div class="solution-item">Create silos: Category → Sub-category → Blog (long-tail)</div>
+          <div class="solution-item">Apply internal linking hierarchy to reinforce topical authority</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">04</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,61,110,0.15);color:#ff3d6e">📄</div>
+          <span class="severity sev-critical">Critical</span>
+        </div>
+        <div class="audit-title">Content Quality & Depth</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Thin pages, low semantic density, weak E-E-A-T signals. No informational content beyond listings.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Pages may be thin with low word count</div>
+          <div class="finding-item">Limited informational content beyond product listings</div>
+          <div class="finding-item">Low semantic keyword density (ideal: 1–2%)</div>
+          <div class="finding-item">Weak E-E-A-T signals throughout</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Expand category pages to 800–1200 words</div>
+          <div class="solution-item">Add buying guides, FAQs, comparison sections, use-cases</div>
+          <div class="solution-item">Include expert insights and schema-supported FAQs</div>
+          <div class="solution-item">Improve contextual internal links throughout</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+  <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">05</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(0,229,255,0.1);color:#00e5ff">🔗</div>
+          <span class="severity sev-medium">Medium</span>
+        </div>
+        <div class="audit-title">Internal Linking Strategy</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Weak anchor text, possible orphan pages, no contextual linking hierarchy.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Weak anchor text optimization across pages</div>
+          <div class="finding-item">Possible orphan pages not connected to main structure</div>
+          <div class="finding-item">No contextual linking strategy in place</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Add 3–5 internal links per page with keyword-rich anchors</div>
+          <div class="solution-item">Link: Blogs → Categories → Products</div>
+          <div class="solution-item">Build hub-and-spoke model around core topics</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TECHNICAL TAB -->
+  <div class="tab-content" id="technical-tab">
+    <div class="audit-grid">
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">06</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,184,48,0.12);color:#ffb830">🕷</div>
+          <span class="severity sev-high">High</span>
+        </div>
+        <div class="audit-title">Crawlability & Indexing</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Potential indexing inconsistencies. Sitemap may not be optimized. Robots.txt possibly blocking key resources.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Potential indexing inconsistencies across pages</div>
+          <div class="finding-item">Sitemap may not be fully optimized or submitted</div>
+          <div class="finding-item">Robots.txt possibly blocking key crawlable resources</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Audit thoroughly in Google Search Console</div>
+          <div class="solution-item">Submit optimized XML sitemap immediately</div>
+          <div class="solution-item">Remove noindex tags from all revenue-generating pages</div>
+          <div class="solution-item">Fix all crawl errors: 404s and redirect chains</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">07</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,61,110,0.15);color:#ff3d6e">⚡</div>
+          <span class="severity sev-critical">Critical</span>
+        </div>
+        <div class="audit-title">Site Speed & Core Web Vitals</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Heavy product images, potential mobile load delays, JavaScript rendering issues affecting LCP scores.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Likely heavy uncompressed product images</div>
+          <div class="finding-item">Potential mobile load delay issues</div>
+          <div class="finding-item">Possible JavaScript rendering bottlenecks</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Compress all images to WebP format</div>
+          <div class="solution-item">Enable lazy loading for images and media</div>
+          <div class="solution-item">Minify CSS/JS and enable GZIP compression</div>
+          <div class="solution-item">Use a CDN and optimize LCP to under 2.5s</div>
+          <div class="solution-item">Reduce CLS layout shifts throughout the site</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">08</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(0,229,255,0.1);color:#00e5ff">📱</div>
+          <span class="severity sev-medium">Medium</span>
+        </div>
+        <div class="audit-title">Mobile Optimization</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Needs validation for full mobile-first compliance. Button spacing and UX may impact engagement.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Needs validation for full mobile-first compliance</div>
+          <div class="finding-item">Button spacing and UX may impact engagement</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Improve tap-target spacing to meet WCAG standards</div>
+          <div class="solution-item">Reduce intrusive popups on mobile devices</div>
+          <div class="solution-item">Optimize mobile navigation flow and checkout UX</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">09</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,184,48,0.12);color:#ffb830">🔀</div>
+          <span class="severity sev-high">High</span>
+        </div>
+        <div class="audit-title">Broken Links & Redirects</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Likely outdated internal links, 301/302 inconsistencies, and redirect chain issues.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Likely outdated internal links throughout the site</div>
+          <div class="finding-item">Potential 301/302 redirect inconsistencies</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Full crawl with Screaming Frog to identify all broken links</div>
+          <div class="solution-item">Fix all broken internal links promptly</div>
+          <div class="solution-item">Replace temporary 302 redirects with permanent 301s</div>
+          <div class="solution-item">Eliminate all redirect chains (flatten to single hop)</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">10</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(0,229,255,0.1);color:#00e5ff">♊</div>
+          <span class="severity sev-medium">Medium</span>
+        </div>
+        <div class="audit-title">Duplicate Content</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Product variations may generate duplicate URLs. Canonical tags may not be fully optimized.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Product variations generating duplicate URLs</div>
+          <div class="finding-item">Canonical tags may not be fully optimized or present</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Add canonical tags pointing to primary URLs</div>
+          <div class="solution-item">Consolidate duplicate pages where appropriate</div>
+          <div class="solution-item">Avoid parameter-based indexing for product variants</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTENT TAB -->
+  <div class="tab-content" id="content-tab">
+    <div class="audit-grid">
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">11</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,61,110,0.15);color:#ff3d6e">🕳</div>
+          <span class="severity sev-critical">Critical</span>
+        </div>
+        <div class="audit-title">Content Gaps</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">No informational blog structure. Missing long-tail targeting. No sports training or educational content.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">No strong informational blog structure in place</div>
+          <div class="finding-item">Missing long-tail keyword targeting entirely</div>
+          <div class="finding-item">No sports training or educational content exists</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Create blog clusters: "Best [Sport] Equipment for Beginners"</div>
+          <div class="solution-item">Create "How to Choose [Product Type]" comparison guides</div>
+          <div class="solution-item">Publish "Training Tips for [Sport]" series</div>
+          <div class="solution-item">Target 2–4 optimized blog posts per month consistently</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">12</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,61,110,0.15);color:#ff3d6e">🏅</div>
+          <span class="severity sev-critical">Critical</span>
+        </div>
+        <div class="audit-title">E-E-A-T Optimization</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Limited trust signals. Weak authority positioning. No expert bios or credentials visible.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Limited trust signals throughout the site</div>
+          <div class="finding-item">Weak authority positioning for sports niche</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Add About page with expert story and credentials</div>
+          <div class="solution-item">Add detailed author bios with expertise signals</div>
+          <div class="solution-item">Add customer testimonials + reviews schema markup</div>
+          <div class="solution-item">Add transparency pages: privacy, returns, shipping info</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OFF-PAGE TAB -->
+  <div class="tab-content" id="offpage-tab">
+    <div class="audit-grid">
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">13</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,61,110,0.15);color:#ff3d6e">🔗</div>
+          <span class="severity sev-critical">Critical</span>
+        </div>
+        <div class="audit-title">Backlink Profile</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Likely low domain authority, limited high-authority referring domains, no niche-relevant backlinks.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Likely low domain authority score</div>
+          <div class="finding-item">Limited high-authority referring domains</div>
+          <div class="finding-item">Possible lack of niche-relevant sports backlinks</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Guest post on sports and fitness authority blogs</div>
+          <div class="solution-item">Build partnerships with sports influencers for links</div>
+          <div class="solution-item">Submit to niche sports directories and review sites</div>
+          <div class="solution-item">Create linkable assets: guides, research, infographics</div>
+          <div class="solution-item">Target 10–20 quality backlinks per month</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">14</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(0,229,255,0.1);color:#00e5ff">⚓</div>
+          <span class="severity sev-medium">Medium</span>
+        </div>
+        <div class="audit-title">Anchor Text Distribution</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Potential over or under-optimization in the external anchor text profile.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Potential over-optimization or under-optimization of anchors</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Target mix: 50% Branded anchors</div>
+          <div class="solution-item">20% Partial match keyword anchors</div>
+          <div class="solution-item">10% Exact match keyword anchors</div>
+          <div class="solution-item">20% Generic anchors (click here, learn more)</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">15</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(127,255,110,0.1);color:#7fff6e">📱</div>
+          <span class="severity sev-low">Low</span>
+        </div>
+        <div class="audit-title">Social Signals</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Weak social amplification and low content shareability across platforms.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Weak social amplification overall</div>
+          <div class="finding-item">Low content shareability and viral potential</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Add social share buttons to all blog and product pages</div>
+          <div class="solution-item">Publish sports tips and training content consistently</div>
+          <div class="solution-item">Use Instagram + TikTok for sports equipment demos</div>
+          <div class="solution-item">Drive social traffic back to blog content strategically</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONVERSION TAB -->
+  <div class="tab-content" id="conversion-tab">
+    <div class="audit-grid">
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">16</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,184,48,0.12);color:#ffb830">💰</div>
+          <span class="severity sev-high">High</span>
+        </div>
+        <div class="audit-title">Conversion Rate Optimization</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Weak CTA placement, no urgency triggers, no structured trust badges visible at decision points.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Possible weak CTA placement and visibility</div>
+          <div class="finding-item">No urgency triggers or scarcity elements</div>
+          <div class="finding-item">No structured trust badges near conversion points</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Add sticky CTA buttons that follow scroll behavior</div>
+          <div class="solution-item">Add limited-time offer urgency banners</div>
+          <div class="solution-item">Add secure checkout trust badges above the fold</div>
+          <div class="solution-item">Add social proof (reviews/ratings) near all CTAs</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCHEMA TAB -->
+  <div class="tab-content" id="schema-tab">
+    <div class="audit-grid">
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">17</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(255,61,110,0.15);color:#ff3d6e">🏷</div>
+          <span class="severity sev-critical">Critical</span>
+        </div>
+        <div class="audit-title">Schema Markup Implementation</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Missing or incomplete schema. No FAQ, Product, or Review schema implemented.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Missing or incomplete schema markup sitewide</div>
+          <div class="finding-item">No FAQ schema to capture SERP rich results</div>
+          <div class="finding-item">No Product schema enhancements or review markup</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Implement Product schema with price, availability, ratings</div>
+          <div class="solution-item">Add Review/Rating schema to all product pages</div>
+          <div class="solution-item">Add FAQ schema to category and blog pages</div>
+          <div class="solution-item">Add Breadcrumb and Organization schema</div>
+          <div class="solution-item">Validate all schema using Schema Markup Validator tool</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+      <div class="audit-card" onclick="toggleCard(this)">
+        <div class="audit-num">18</div>
+        <div class="audit-card-header">
+          <div class="audit-icon" style="background:rgba(0,229,255,0.1);color:#00e5ff">🏗</div>
+          <span class="severity sev-medium">Medium</span>
+        </div>
+        <div class="audit-title">Site Architecture & URL Structure</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Likely shallow keyword hierarchy. URL structure improvement needed for topical depth.</p>
+        <div class="audit-findings">
+          <div class="findings-title">🔴 Findings</div>
+          <div class="finding-item">Likely shallow keyword hierarchy in site structure</div>
+          <div class="finding-item">Possible URL structure improvements needed</div>
+          <div class="solutions-title">✅ Solutions</div>
+          <div class="solution-item">Use: domain.com/category/ for top-level pages</div>
+          <div class="solution-item">Use: domain.com/category/sub-category/ for mid-tier</div>
+          <div class="solution-item">Use: domain.com/category/product-name/ for products</div>
+          <div class="solution-item">Keep all URLs short and keyword-rich — no stop words</div>
+        </div>
+        <button class="toggle-btn">View Details <span class="toggle-arrow">▾</span></button>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section class="section anchor-section" id="roadmap">
+  <div class="section-label">Action Plan</div>
+  <h2 class="section-title reveal">PRIORITY<br>ROADMAP</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item" id="tl1">
+      <div class="timeline-dot" style="color:#ff3d6e;border-color:#ff3d6e"></div>
+      <div class="timeline-period" style="color:#ff3d6e">Phase 01 — Days 0–30</div>
+      <div class="timeline-title">IMMEDIATE FIXES</div>
+      <div class="timeline-tasks">
+        <div class="task-tag" style="color:#ff3d6e;border-color:rgba(255,61,110,0.4);background:rgba(255,61,110,0.08)">Fix Meta Titles</div>
+        <div class="task-tag" style="color:#ff3d6e;border-color:rgba(255,61,110,0.4);background:rgba(255,61,110,0.08)">Rewrite Descriptions</div>
+        <div class="task-tag" style="color:#ff3d6e;border-color:rgba(255,61,110,0.4);background:rgba(255,61,110,0.08)">Improve H1 Structure</div>
+        <div class="task-tag" style="color:#ff3d6e;border-color:rgba(255,61,110,0.4);background:rgba(255,61,110,0.08)">Optimize Page Speed</div>
+        <div class="task-tag" style="color:#ff3d6e;border-color:rgba(255,61,110,0.4);background:rgba(255,61,110,0.08)">Fix Broken Links</div>
+        <div class="task-tag" style="color:#ff3d6e;border-color:rgba(255,61,110,0.4);background:rgba(255,61,110,0.08)">Add Schema Markup</div>
+        <div class="task-tag" style="color:#ff3d6e;border-color:rgba(255,61,110,0.4);background:rgba(255,61,110,0.08)">Submit Sitemap</div>
+      </div>
+    </div>
+
+    <div class="timeline-item" id="tl2">
+      <div class="timeline-dot" style="color:#ffb830;border-color:#ffb830"></div>
+      <div class="timeline-period" style="color:#ffb830">Phase 02 — Days 30–90</div>
+      <div class="timeline-title">GROWTH FOUNDATIONS</div>
+      <div class="timeline-tasks">
+        <div class="task-tag" style="color:#ffb830;border-color:rgba(255,184,48,0.4);background:rgba(255,184,48,0.08)">Build Content Clusters</div>
+        <div class="task-tag" style="color:#ffb830;border-color:rgba(255,184,48,0.4);background:rgba(255,184,48,0.08)">Increase Backlinks</div>
+        <div class="task-tag" style="color:#ffb830;border-color:rgba(255,184,48,0.4);background:rgba(255,184,48,0.08)">Improve Internal Links</div>
+        <div class="task-tag" style="color:#ffb830;border-color:rgba(255,184,48,0.4);background:rgba(255,184,48,0.08)">Expand Category Content</div>
+        <div class="task-tag" style="color:#ffb830;border-color:rgba(255,184,48,0.4);background:rgba(255,184,48,0.08)">E-E-A-T Signals</div>
+        <div class="task-tag" style="color:#ffb830;border-color:rgba(255,184,48,0.4);background:rgba(255,184,48,0.08)">Fix Duplicate Content</div>
+      </div>
+    </div>
+
+    <div class="timeline-item" id="tl3">
+      <div class="timeline-dot" style="color:#7fff6e;border-color:#7fff6e"></div>
+      <div class="timeline-period" style="color:#7fff6e">Phase 03 — Months 3–6</div>
+      <div class="timeline-title">AUTHORITY & SCALE</div>
+      <div class="timeline-tasks">
+        <div class="task-tag" style="color:#7fff6e;border-color:rgba(127,255,110,0.4);background:rgba(127,255,110,0.08)">Pillar Content Strategy</div>
+        <div class="task-tag" style="color:#7fff6e;border-color:rgba(127,255,110,0.4);background:rgba(127,255,110,0.08)">20+ Long-Tail Blog Posts</div>
+        <div class="task-tag" style="color:#7fff6e;border-color:rgba(127,255,110,0.4);background:rgba(127,255,110,0.08)">Grow Domain Authority</div>
+        <div class="task-tag" style="color:#7fff6e;border-color:rgba(127,255,110,0.4);background:rgba(127,255,110,0.08)">Core Web Vitals Pass</div>
+        <div class="task-tag" style="color:#7fff6e;border-color:rgba(127,255,110,0.4);background:rgba(127,255,110,0.08)">Influencer Link Building</div>
+        <div class="task-tag" style="color:#7fff6e;border-color:rgba(127,255,110,0.4);background:rgba(127,255,110,0.08)">Conversion Optimization</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VERDICT -->
+<section class="section">
+  <div class="section-label">Final Verdict</div>
+  <h2 class="section-title reveal">THE BOTTOM<br>LINE</h2>
+
+  <div class="verdict-box reveal">
+    <p class="verdict-text">
+      <strong>y1sport.com has foundational structure</strong> but lacks the strong keyword architecture, content depth, authority signals, and technical refinement needed to compete aggressively in organic search. With structured optimization, content expansion, and backlink authority building, the site can <strong>significantly increase rankings, traffic, and conversions</strong> within 3–6 months.
+    </p>
+    <div class="verdict-highlight">
+      <div class="vh-item">
+        <div class="vh-num" id="count1">0</div>
+        <div class="vh-label">Issues Identified</div>
+      </div>
+      <div class="vh-item" style="width:1px;background:var(--border)"></div>
+      <div class="vh-item">
+        <div class="vh-num" id="count2">0</div>
+        <div class="vh-label">Action Items</div>
+      </div>
+      <div class="vh-item" style="width:1px;background:var(--border)"></div>
+      <div class="vh-item">
+        <div class="vh-num" id="count3">0</div>
+        <div class="vh-label">Month Timeline</div>
+      </div>
+      <div class="vh-item" style="width:1px;background:var(--border)"></div>
+      <div class="vh-item">
+        <div class="vh-num" style="font-size:36px;color:var(--accent)" id="count4">0</div>
+        <div class="vh-label">Avg Score / 10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">SEO AUDIT</div>
+  <div class="footer-note">y1sport.com · Full Audit Report · 18 Issues · 3-Phase Roadmap</div>
+  <div class="footer-note">Prepared as Case Study</div>
+</footer>
+
+<script>
+// PARTICLES
+function createParticles() {
+  const c = document.getElementById('particles');
+  const colors = ['#00e5ff','#ff3d6e','#7fff6e','#ffb830','#a78bfa'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      animation-duration: ${Math.random() * 15 + 10}s;
+      animation-delay: ${Math.random() * 10}s;
+    `;
+    c.appendChild(p);
+  }
+}
+createParticles();
+
+// TABS
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// TOGGLE CARD
+function toggleCard(card) {
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+}
+
+// INTERSECTION OBSERVER
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+// PROGRESS BARS
+const progObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.prog-fill').forEach(fill => {
+        fill.style.width = fill.dataset.width + '%';
+      });
+      progObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.prog-bar-wrap').forEach(el => progObserver.observe(el));
+// Also trigger on the whole block
+const progBlock = document.querySelector('.prog-bar-wrap')?.closest('div');
+if (progBlock) progObserver.observe(progBlock);
+
+// Trigger all progress bars when section comes into view
+const progSection = document.querySelector('[data-width]')?.closest('.reveal');
+if(progSection) {
+  const pObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        document.querySelectorAll('.prog-fill').forEach(f => {
+          setTimeout(() => { f.style.width = f.dataset.width + '%'; }, 200);
+        });
+      }
+    });
+  }, {threshold: 0.2});
+  pObs.observe(progSection);
+}
+
+// Fallback: trigger after 1s
+setTimeout(() => {
+  document.querySelectorAll('.prog-fill').forEach(f => {
+    f.style.width = f.dataset.width + '%';
+  });
+}, 1200);
+
+// SCORE RINGS animate on scroll
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateRings();
+      ringObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const scoreSection = document.getElementById('scores');
+if (scoreSection) ringObserver.observe(scoreSection);
+
+function animateRings() {
+  const rings = [
+    { id: 'ring-tech', score: 6 },
+    { id: 'ring-onpage', score: 5 },
+    { id: 'ring-content', score: 4 },
+    { id: 'ring-auth', score: 3 },
+    { id: 'ring-conv', score: 5 },
+  ];
+  const circumference = 2 * Math.PI * 35; // ~220
+  rings.forEach((r, i) => {
+    const el = document.getElementById(r.id);
+    if (el) {
+      setTimeout(() => {
+        const offset = circumference - (r.score / 10) * circumference;
+        el.style.strokeDashoffset = offset;
+      }, i * 150);
+    }
+  });
+}
+
+// Initialize rings at full offset
+document.querySelectorAll('.score-ring-fill').forEach(r => {
+  r.style.strokeDashoffset = 220;
+});
+
+// COUNT UP
+function animateCount(el, target, duration, suffix='') {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      el.textContent = target + suffix;
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(start) + suffix;
+    }
+  }, 16);
+}
+
+const verdictObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCount(document.getElementById('count1'), 18, 1200);
+      animateCount(document.getElementById('count2'), 40, 1400, '+');
+      animateCount(document.getElementById('count3'), 6, 800);
+      animateCount(document.getElementById('count4'), 4.6, 1000);
+      verdictObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const verdictBox = document.querySelector('.verdict-box');
+if (verdictBox) verdictObserver.observe(verdictBox);
+</script>
+</body>
+</html>
